@@ -1,0 +1,88 @@
+{
+  "repo": "kubernetes/kubernetes",
+  "scanned_at": "2026-05-12",
+  "composite_score": 0.532,
+  "dimensions": {
+    "docs": {
+      "score": 0.305,
+      "details": {
+        "word_count": 438,
+        "required_sections_found": [],
+        "required_sections_missing": [
+          "install",
+          "usage"
+        ],
+        "completeness": 0.5,
+        "days_since_readme_update": 505,
+        "recency": 0.11
+      }
+    },
+    "releases": {
+      "score": 1.0,
+      "details": {
+        "release_count": 5,
+        "days_since_latest": 19,
+        "latest_tag": "v1.36.0",
+        "recency": 1.0,
+        "avg_gap_days": 1.0,
+        "cadence": 1.0,
+        "changelog_ratio": 1.0
+      }
+    },
+    "issues": {
+      "score": 0.956,
+      "details": {
+        "open": 1784,
+        "closed": 47201,
+        "total": 48985,
+        "close_ratio": 0.964,
+        "avg_open_age_days": 3792.5,
+        "stale_issues": 100
+      }
+    },
+    "ci": {
+      "score": 0.0,
+      "details": {
+        "workflows_present": false
+      }
+    },
+    "community": {
+      "score": 0.48,
+      "details": {
+        "community_files_present": [
+          "CONTRIBUTING.md",
+          ".github/ISSUE_TEMPLATE",
+          ".github/PULL_REQUEST_TEMPLATE.md"
+        ],
+        "community_files_missing": [
+          "CODE_OF_CONDUCT.md",
+          "SECURITY.md"
+        ],
+        "file_ratio": 0.6,
+        "has_wiki": false,
+        "has_discussions": false,
+        "feature_bonus": 0.0
+      }
+    },
+    "k8s": {
+      "score": null,
+      "details": {
+        "k8s_detected": false
+      }
+    }
+  },
+  "flags": [
+    "README not updated in 505 days",
+    "100 open issues older than 180 days",
+    "No GitHub Actions workflows detected",
+    "Missing community files: CODE_OF_CONDUCT.md, SECURITY.md"
+  ],
+  "weights_used": {
+    "docs": 0.235,
+    "releases": 0.235,
+    "issues": 0.176,
+    "ci": 0.235,
+    "community": 0.118,
+    "k8s": 0.0
+  }
+}

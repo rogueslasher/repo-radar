@@ -1,0 +1,146 @@
+{
+  "repo": "openkruise/kruise",
+  "scanned_at": "2026-05-12",
+  "composite_score": 0.83,
+  "dimensions": {
+    "docs": {
+      "score": 0.518,
+      "details": {
+        "word_count": 574,
+        "required_sections_found": [],
+        "required_sections_missing": [
+          "install",
+          "usage"
+        ],
+        "completeness": 0.5,
+        "days_since_readme_update": 349,
+        "recency": 0.537
+      }
+    },
+    "releases": {
+      "score": 0.952,
+      "details": {
+        "release_count": 5,
+        "days_since_latest": 76,
+        "latest_tag": "v1.8.3",
+        "recency": 0.863,
+        "avg_gap_days": 12.8,
+        "cadence": 1.0,
+        "changelog_ratio": 1.0
+      }
+    },
+    "issues": {
+      "score": 0.808,
+      "details": {
+        "open": 39,
+        "closed": 805,
+        "total": 844,
+        "close_ratio": 0.954,
+        "avg_open_age_days": 580.2,
+        "stale_issues": 16
+      }
+    },
+    "ci": {
+      "score": 1.0,
+      "details": {
+        "workflows_present": true,
+        "workflow_files": [
+          "ci.yaml",
+          "codeql.yml",
+          "docker-image.yaml",
+          "e2e-1.24.yaml",
+          "e2e-1.26.yaml",
+          "e2e-1.28.yaml",
+          "e2e-1.30.yaml",
+          "e2e-1.32.yaml",
+          "license.yml",
+          "scorecard.yml"
+        ],
+        "runs_accessible": true,
+        "latest_runs": [
+          {
+            "name": "Scorecard supply-chain security",
+            "conclusion": "success",
+            "created_at": "2026-05-11T15:38:53Z"
+          },
+          {
+            "name": "E2E-1.24",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:16Z"
+          },
+          {
+            "name": "CI",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "License",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "CodeQL",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "E2E-1.26",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "E2E-1.32",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "E2E-1.28",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          },
+          {
+            "name": "E2E-1.30",
+            "conclusion": "success",
+            "created_at": "2026-05-10T07:12:15Z"
+          }
+        ],
+        "pass_rate": 1.0
+      }
+    },
+    "community": {
+      "score": 0.9,
+      "details": {
+        "community_files_present": [
+          "CONTRIBUTING.md",
+          "CODE_OF_CONDUCT.md",
+          "SECURITY.md",
+          ".github/ISSUE_TEMPLATE",
+          ".github/PULL_REQUEST_TEMPLATE.md"
+        ],
+        "community_files_missing": [],
+        "file_ratio": 1.0,
+        "has_wiki": false,
+        "has_discussions": true,
+        "feature_bonus": 0.5
+      }
+    },
+    "k8s": {
+      "score": null,
+      "details": {
+        "k8s_detected": false
+      }
+    }
+  },
+  "flags": [
+    "README not updated in 349 days",
+    "16 open issues older than 180 days"
+  ],
+  "weights_used": {
+    "docs": 0.235,
+    "releases": 0.235,
+    "issues": 0.176,
+    "ci": 0.235,
+    "community": 0.118,
+    "k8s": 0.0
+  }
+}

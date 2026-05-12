@@ -1,0 +1,40 @@
+name: Weekly RepoRadar Scan
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # every Monday 9am
+  workflow_dispatch:       # manual trigger too
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        repo:
+          - kubernetes/kubernetes
+          - fastapi/fastapi
+          - openkruise/kruise
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+        
+      - name: Run RepoRadar
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p reports
+          python -m reporadar.main ${{ matrix.repo }} --output ./reports
+          
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.repo }}
+          path: "./reports/*.md"
