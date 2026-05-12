@@ -13,7 +13,7 @@ jobs:
         repo:
           - kubernetes/kubernetes
           - fastapi/fastapi
-          - openkruise/kruise
+          - argoproj/argo-cd
     steps:
       - uses: actions/checkout@v4
       

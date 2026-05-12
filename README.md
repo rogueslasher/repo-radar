@@ -11,26 +11,26 @@ RepoRadar is a CLI tool that takes any GitHub repository URL, analyzes it across
 ╔══════════════════════════════════════════════════╗
 ║            🔭  R E P O R A D A R               ║
 ╚══════════════════════════════════════════════════╝
-  Scanning: openkruise/kruise
+ 
 
-  ⏳ Documentation... 0.52 ⚠️ (3.7s)
-  ⏳ Releases... 0.95 ✅ (1.9s)
-  ⏳ Issue Health... 0.60 ⚠️ (8.2s)
-  ⏳ CI Coverage... 1.00 ✅ (1.8s)
-  ⏳ Community... 0.80 ✅ (10.9s)
-  ⏳ K8s / Helm... 0.15 ❌ (16.2s)
+  Scanning: argoproj/argo-cd
 
-  ══ Composite Score: 0.65 / 1.00 ══
+   Documentation... 0.75  (4.2s)
+   Releases... 1.00  (2.3s)
+   Issue Health... 0.79  (9.6s)
+   CI Coverage... 0.90  (4.7s)
+   Community... 0.68 (12.6s)
+   K8s / Helm... skipped (6.7s)
+
+  ══ Composite Score: 0.84 / 1.00 ══
 
   Flags:
-    ⚑ README is thin (135 words, minimum 200)
-    ⚑ 6 open issues older than 180 days
-    ⚑ K8s drift: Chart.yaml appVersion 1.8.0 behind latest release v1.8.0
-    ⚑ Image tag drift: image: openkruise/kruise-manager:v1.7.0 (in charts/kruise/templates/manager.yaml)
-    ⚑ Image tag drift: image: openkruise/kruise-manager:v1.7.0 (in charts/kruise/templates/daemon.yaml)
+    ⚑ 100 open issues older than 180 days
+    ⚑ CI failures: Copilot code review
+    ⚑ Missing community files: CODE_OF_CONDUCT.md, .github/PULL_REQUEST_TEMPLATE.md
 
-  📄 JSON:     ./examples/openkruise-kruise-2026-05-12.json
-  📝 Markdown: ./examples/openkruise-kruise-2026-05-12.md
+  📄 JSON:     ./examples/argoproj-argo-cd-2026-05-12.json
+  📝 Markdown: ./examples/argoproj-argo-cd-2026-05-12.md
 ```
 
 ## Usage
@@ -48,7 +48,7 @@ export GITHUB_TOKEN=your_token
 
 # 3. Run the scanner
 python -m reporadar.main kubernetes/kubernetes
-python -m reporadar.main openkruise/kruise --format json
+python -m reporadar.main argoproj/argo-cd --format json
 python -m reporadar.main fastapi/fastapi --output ./reports
 ```
 
@@ -102,4 +102,4 @@ graph TD
 Check the `examples/` directory for full output reports from real-world repositories:
 - `kubernetes-kubernetes.md`: Large, mature repository.
 - `fastapi-fastapi.md`: Well-maintained Python framework.
-- `openkruise-kruise.md`: Shows release cadence flagging and Kubernetes manifest drift detection.
+- `argoproj-argo-cd.md`: Shows community flags and issue health insights.
