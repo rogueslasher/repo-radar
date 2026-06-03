@@ -15,26 +15,34 @@ jobs:
           - fastapi/fastapi
           - argoproj/argo-cd
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
         with:
           python-version: '3.11'
           cache: 'pip'
           
       - name: Install dependencies
         run: pip install -r requirements.txt
-        
+
+      - name: Sanitize repo name
+        id: repo-name
+        env:
+          REPO: ${{ matrix.repo }}
+        run: echo "safe_name=$(echo "$REPO" | tr '/' '-')" >> "$GITHUB_OUTPUT"
+
       - name: Run RepoRadar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ matrix.repo }}
         run: |
           mkdir -p reports
-          python -m reporadar.main ${{ matrix.repo }} --output ./reports
+          python -m reporadar.main "$REPO" --output ./reports
           
       - name: Upload Report
-        uses: actions/upload-artifact@v4
+        if: always()
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1 # v4.6.1
         with:
-          name: report-${{ matrix.repo }}
-          path: "./reports/*.md"
+          name: report-${{ steps.repo-name.outputs.safe_name }}
+          path: "./reports/*"

@@ -9,9 +9,21 @@ Usage:
 """
 
 import argparse
+import io
 import json
+import os
 import sys
 import time
+
+# Ensure stdout can handle UTF-8 on Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        sys.stdout = io.TextIOWrapper(
+            sys.stdout.buffer, encoding="utf-8", errors="replace"
+        )
 
 from reporadar.scanner import docs, releases, issues, ci, community, k8s
 from reporadar.report import scorer, renderer
