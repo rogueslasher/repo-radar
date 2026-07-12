@@ -52,6 +52,84 @@ python -m reporadar.main argoproj/argo-cd --format json
 python -m reporadar.main fastapi/fastapi --output ./reports
 ```
 
+## Use as a GitHub Action
+
+Other developers can integrate RepoRadar directly into their own GitHub workflows — no installation required.
+
+### Basic Usage
+
+```yaml
+name: Repo Health Check
+on:
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run RepoRadar
+        uses: rogueslasher/repo-radar@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+```
+
+By default, this scans the current repository (`${{ github.repository }}`).
+
+### Inputs
+
+| Input          | Required | Default                    | Description                                   |
+|----------------|----------|----------------------------|-----------------------------------------------|
+| `repo`         | No       | `${{ github.repository }}` | Repository to scan (`owner/repo`)             |
+| `github-token` | No       | `${{ github.token }}`      | GitHub token for API access                   |
+| `format`       | No       | `both`                     | Output format: `json`, `markdown`, or `both`  |
+| `output`       | No       | `./reports`                | Directory to write report files to            |
+
+### Outputs
+
+| Output             | Description                               |
+|--------------------|-------------------------------------------|
+| `composite-score`  | The composite health score (0.00 – 1.00)  |
+| `json-report`      | Path to the generated JSON report         |
+| `markdown-report`  | Path to the generated Markdown report     |
+
+### Scheduled Weekly Scan
+
+```yaml
+name: Weekly Health Report
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # Every Monday at 9am UTC
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run RepoRadar
+        id: radar
+        uses: rogueslasher/repo-radar@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print Score
+        run: echo "Health score is ${{ steps.radar.outputs.composite-score }}"
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporadar-report
+          path: ./reports/
+```
+
+### Scan a Different Repository
+
+```yaml
+      - name: Scan FastAPI
+        uses: rogueslasher/repo-radar@v1
+        with:
+          repo: 'fastapi/fastapi'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+```
+
 ## Architecture
 
 RepoRadar uses a modular scanner architecture where each dimension is evaluated independently. The Scorer then aggregates the results, handling dynamic weight redistribution (e.g., if a repo has no K8s files, that dimension is skipped and its weight is proportionally distributed to other dimensions). Finally, the Renderer outputs the results.

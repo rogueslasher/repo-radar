@@ -1,0 +1,72 @@
+name: 'RepoRadar'
+description: 'Scan a GitHub repository across 6 health dimensions and produce a composite health report.'
+author: 'rogueslasher'
+
+branding:
+  icon: 'activity'
+  color: 'blue'
+
+inputs:
+  repo:
+    description: 'Repository to scan in owner/repo format'
+    required: false
+    default: ${{ github.repository }}
+  github-token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+  format:
+    description: 'Output format: json, markdown, or both'
+    required: false
+    default: 'both'
+  output:
+    description: 'Directory to write report files to'
+    required: false
+    default: './reports'
+
+outputs:
+  composite-score:
+    description: 'The composite health score (0.00 – 1.00)'
+    value: ${{ steps.scan.outputs.composite_score }}
+  json-report:
+    description: 'Path to the generated JSON report'
+    value: ${{ steps.scan.outputs.json_path }}
+  markdown-report:
+    description: 'Path to the generated Markdown report'
+    value: ${{ steps.scan.outputs.md_path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: 'pip'
+        cache-dependency-path: ${{ github.action_path }}/requirements.txt
+
+    - name: Install dependencies
+      shell: bash
+      run: pip install -r "${{ github.action_path }}/requirements.txt"
+
+    - name: Run RepoRadar scan
+      id: scan
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        mkdir -p "${{ inputs.output }}"
+        python -m reporadar.main "${{ inputs.repo }}" \
+          --format "${{ inputs.format }}" \
+          --output "${{ inputs.output }}" | tee /tmp/reporadar_output.txt
+
+        # Parse the composite score from CLI output
+        score=$(grep -oP 'Composite Score: \K[0-9.]+' /tmp/reporadar_output.txt || echo "")
+        echo "composite_score=${score}" >> "$GITHUB_OUTPUT"
+
+        # Find generated report files
+        json_path=$(find "${{ inputs.output }}" -name '*.json' -print -quit 2>/dev/null || echo "")
+        md_path=$(find "${{ inputs.output }}" -name '*.md' -print -quit 2>/dev/null || echo "")
+        echo "json_path=${json_path}" >> "$GITHUB_OUTPUT"
+        echo "md_path=${md_path}" >> "$GITHUB_OUTPUT"
